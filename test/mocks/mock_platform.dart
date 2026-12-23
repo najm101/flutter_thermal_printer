@@ -65,7 +65,12 @@ class MockFlutterThermalPrinterPlatform extends FlutterThermalPrinterPlatform
   }
 
   @override
-  Future<PrintResult> printText(Printer device, Uint8List data, {String? path}) async {
+  Future<PrintResult> printText(
+    Printer device,
+    Uint8List data, {
+    String? path,
+    bool useCompatMode = false,
+  }) async {
     methodCalls.add('printText');
     methodArguments.add({'device': device, 'data': data, 'path': path});
     return PrintResult.ok(data.length);
@@ -94,7 +99,10 @@ class MockFlutterThermalPrinterPlatform extends FlutterThermalPrinterPlatform
   }
 
   @override
-  Stream<PrinterStatus> printerStatusStream(Printer device, {bool useAsb = false}) {
+  Stream<PrinterStatus> printerStatusStream(
+    Printer device, {
+    bool useAsb = false,
+  }) {
     methodCalls.add('printerStatusStream');
     return const Stream.empty();
   }

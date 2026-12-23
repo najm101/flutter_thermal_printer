@@ -1,3 +1,9 @@
+## 2.1.0
+
+* Updated to `win32` 6 and `universal_ble` 3. Requires Dart 3.10 and Flutter 3.38.
+* BLE printers now report their address in lower case. Compare a stored BLE address without regard to case.
+* Fixed the Windows print job leaking its data buffer.
+
 ## 2.0.1
 
 * Fixed BLE discovery to also include system-connected devices using `getSystemDevices()`.

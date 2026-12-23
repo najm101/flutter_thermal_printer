@@ -83,8 +83,11 @@ class Printer extends BleDevice {
     }
   }
 
-  /// Create a copy with updated fields
+  /// Create a copy with updated fields. [deviceId] is the same value as
+  /// [address], under the name that [BleDevice] gives it.
+  @override
   Printer copyWith({
+    String? deviceId,
     String? address,
     String? name,
     ConnectionType? connectionType,
@@ -95,7 +98,7 @@ class Printer extends BleDevice {
     bool? isInUseBySystem,
   }) =>
       Printer(
-        address: address ?? this.address,
+        address: address ?? deviceId ?? this.address,
         name: name ?? this.name,
         connectionType: connectionType ?? this.connectionType,
         isConnected: isConnected ?? this.isConnected,
